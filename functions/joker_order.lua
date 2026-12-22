@@ -47,6 +47,7 @@ jojoker.joker_order = {
     "shizuka",
     "slow_dancer",
     "smokey",
+    "sons_of_dio",
     "speedwagon",
     "speedwagon_bt",
     "steven_steel",

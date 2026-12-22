@@ -313,3 +313,26 @@ for _, ozon_baby in ipairs(SMODS.find_card('j_jojoker_ozon_baby')) do
 end
 '''
 match_indent = true
+
+## Discarded cards are shuffled back into the deck instead of the discard pile (Sons of DIO)
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "draw_card(G.hand, G.discard, i*100/highlighted_count, 'down', false, G.hand.highlighted[i])"
+position = "at"
+payload = '''
+if G.hand.highlighted[i].jojoker_shuffle_into_deck then
+    G.hand.highlighted[i].jojoker_shuffle_into_deck = nil
+    G.hand.highlighted[i].ability.discarded = nil
+    draw_card(G.hand, G.deck, i*100/highlighted_count, 'down', false, G.hand.highlighted[i])
+    if i == highlighted_count then
+        G.E_MANAGER:add_event(Event({ func = function()
+            G.deck:shuffle('jojoker_sons_of_dio'..G.GAME.round_resets.ante)
+            return true
+        end }))
+    end
+else
+    draw_card(G.hand, G.discard, i*100/highlighted_count, 'down', false, G.hand.highlighted[i])
+end
+'''
+match_indent = true

@@ -96,7 +96,7 @@ local anasui_m = {
     jtype = "Character",
     part = "stone_ocean",
     themes = { support = { jojoker.themes.HANDS_PLAYED, jojoker.themes.MADE_IN_HEAVEN } },
-    conflicts = { speedwagon = "takes_away_a_discard", old_joseph_joestar = "takes_away_a_discard", toilet_pig = "takes_away_a_discard", boku_no_rhythm_wo_kiitekure = "takes_away_a_discard", hamon = "takes_away_a_discard" },
+    conflicts = { speedwagon = "takes_away_a_discard", old_joseph_joestar = "takes_away_a_discard", toilet_pig = "takes_away_a_discard", boku_no_rhythm_wo_kiitekure = "takes_away_a_discard", hamon = "takes_away_a_discard", sons_of_dio = "takes_away_a_discard" },
     blueprint_compat = false,
     perishable_compat = true,
     eternal_compat = true,
@@ -181,7 +181,36 @@ local johngalli_a = {
     end
 }
 
+local sons_of_dio = {
+    name = "sons_of_dio",
+    rarity = 1,
+    cost = 4,
+    jtype = "Character",
+    part = "stone_ocean",
+    themes = { support = { jojoker.themes.HAND_LEVELS, jojoker.themes.HIGHEST_HAND_LEVEL } },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    calculate = function(self, card, context)
+        -- Levels up a discarded hand containing a Three of a Kind and shuffles its cards back into the deck
+        if context.pre_discard then
+            local hand_type, _, poker_hands = G.FUNCS.get_poker_hand_info(context.full_hand)
+            if next(poker_hands['Three of a Kind']) then
+                jojoker.debug("Sons of DIO: Leveling up discarded "..hand_type.." and shuffling it into the deck")
+                for _, discarded in ipairs(context.full_hand) do
+                    discarded.jojoker_shuffle_into_deck = true
+                end
+                return {
+                    level_up = true,
+                    level_up_hand = hand_type,
+                    message = localize('k_upgrade_ex'),
+                }
+            end
+        end
+    end
+}
+
 return {
     name = "Stone Ocean Character Jokers",
-    list = { savage_garden, pucci, loccobarocco_and_charlotte, anasui_m, anasui_f, johngalli_a },
+    list = { savage_garden, pucci, loccobarocco_and_charlotte, anasui_m, anasui_f, johngalli_a, sons_of_dio },
 }

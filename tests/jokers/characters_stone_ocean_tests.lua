@@ -419,3 +419,96 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Sons of DIO
+Balatest.TestPlay {
+    name = 'sons_of_dio_levels_up_a_discarded_three_of_a_kind',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    execute = function()
+        Balatest.discard { '2S', '2H', '2D' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.GAME.hands['Three of a Kind'].level, 2, "Sons of DIO did not level up the discarded Three of a Kind")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'sons_of_dio_shuffles_the_discarded_cards_back_into_the_deck',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    execute = function()
+        Balatest.discard { '2S', '2H', '2D' }
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.discard.cards, 0, "Sons of DIO left the discarded cards in the discard pile")
+        Balatest.assert_eq(#G.hand.cards + #G.deck.cards, 52, "Sons of DIO did not return every discarded card to the deck")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'sons_of_dio_levels_up_the_discarded_hand_type_containing_the_three_of_a_kind',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    execute = function()
+        Balatest.discard { '2S', '2H', '2D', '3S', '3H' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.GAME.hands['Full House'].level, 2, "Sons of DIO did not level up the discarded Full House")
+        Balatest.assert_eq(G.GAME.hands['Three of a Kind'].level, 1, "Sons of DIO levelled up Three of a Kind instead of the discarded Full House")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'sons_of_dio_counts_a_four_of_a_kind_as_containing_a_three_of_a_kind',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    execute = function()
+        Balatest.discard { '2S', '2H', '2D', '2C' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.GAME.hands['Four of a Kind'].level, 2, "Sons of DIO did not level up the discarded Four of a Kind")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'sons_of_dio_levels_up_on_every_qualifying_discard',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    discards = 3,
+    execute = function()
+        Balatest.discard { '2S', '2H', '2D' }
+        Balatest.discard { '3S', '3H', '3D' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.GAME.hands['Three of a Kind'].level, 3, "Sons of DIO did not level up Three of a Kind on both discards")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'sons_of_dio_ignores_a_discard_without_a_three_of_a_kind',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    execute = function()
+        Balatest.discard { '2S', '2H', '3D' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.GAME.hands['Pair'].level, 1, "Sons of DIO levelled up a discard without a Three of a Kind")
+        Balatest.assert_eq(#G.discard.cards, 3, "Sons of DIO shuffled a discard without a Three of a Kind into the deck")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'sons_of_dio_levelled_three_of_a_kind_scores_higher',
+    category = { 'jokers', 'stone_ocean', 'sons_of_dio' },
+    jokers = { 'j_jojoker_sons_of_dio' },
+    execute = function()
+        Balatest.discard { '2S', '2H', '2D' }
+        Balatest.play_hand { '3S', '3H', '3D' }
+    end,
+    assert = function()
+        -- Level 2 Three of a Kind: (50 + 3 + 3 + 3) chips x 5 mult
+        Balatest.assert_chips(295, "Sons of DIO's level up did not apply to the scored Three of a Kind")
+    end
+}
+--#endregion

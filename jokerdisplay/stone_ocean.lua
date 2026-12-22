@@ -327,6 +327,15 @@ jd_def["j_jojoker_johngalli_a"] = {
     },
 }
 
+jd_def["j_jojoker_sons_of_dio"] = {
+    text = {
+        { text = "Level up discard", colour = G.C.GREY },
+    },
+    reminder_text = {
+        { text = "(Three of a Kind)", colour = G.C.GREY },
+    },
+}
+
 jd_def["j_jojoker_snail"] = {
     text = {
         { text = "+", colour = G.C.CHIPS },

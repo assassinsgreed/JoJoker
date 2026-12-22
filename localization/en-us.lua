@@ -1250,6 +1250,14 @@ local loc = {
                     "if they have none.",
                 }
             },
+            j_jojoker_sons_of_dio = {
+                name = "Sons of DIO",
+                text = {
+                    "If discarded hand contains a",
+                    "{C:attention}Three of a Kind{}, upgrade it",
+                    "and shuffle the cards back into the {C:attention}deck{}.",
+                }
+            },
             j_jojoker_dios_bone = {
                 name = "DIO's Bone",
                 text = {

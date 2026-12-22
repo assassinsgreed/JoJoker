@@ -147,7 +147,7 @@ local hamon = {
     jtype = "Effect",
     part = "phantom_blood",
     themes = { support = { jojoker.themes.HANDS_PLAYED } },
-    conflicts = { speedwagon = "cuts_your_discards_down_to", old_joseph_joestar = "cuts_your_discards_down_to", boku_no_rhythm_wo_kiitekure = "cuts_your_discards_down_to", toilet_pig = "cuts_your_discards_down_to" },
+    conflicts = { speedwagon = "cuts_your_discards_down_to", old_joseph_joestar = "cuts_your_discards_down_to", boku_no_rhythm_wo_kiitekure = "cuts_your_discards_down_to", toilet_pig = "cuts_your_discards_down_to", sons_of_dio = "cuts_your_discards_down_to" },
     blueprint_compat = false,
     perishable_compat = true,
     eternal_compat = true,
