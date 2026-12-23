@@ -196,3 +196,14 @@ jd_def["j_jojoker_ozon_baby"] = {
         { text = " cash out", colour = G.C.GREY },
     },
 }
+
+jd_def["j_jojoker_vitamin_c"] = {
+    text = {
+        {
+            border_nodes = {
+                { text = "X" },
+                { ref_table = "card.ability.extra", ref_value = "Xmult", retrigger_type = "exp" }
+            }
+        }
+    },
+}

@@ -207,6 +207,7 @@ jojoker.joker_order = {
     "thoth",
     "tomb_of_the_boom",
     "under_world",
+    "vitamin_c",
     "weather_report",
     "wheel_of_fortune",
     "white_album",

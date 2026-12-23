@@ -925,3 +925,124 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Vitamin C
+Balatest.TestPlay {
+    name = 'vitamin_c_halves_the_base_chips_of_every_scored_card',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        Balatest.play_hand { 'KS', 'QS', 'JS', 'TS', '9S' }
+    end,
+    assert = function()
+        -- 5 lost from each of the four 10-chip cards and 4 from the 9
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod * (5 * 4 + 4), "Vitamin C did not gain Xmult for each chip lost across the hand")
+        Balatest.assert_eq(find_playing_card('King', 'Spades'):get_chip_bonus(), 5, "Vitamin C did not halve the King")
+        Balatest.assert_eq(find_playing_card('9', 'Spades'):get_chip_bonus(), 5, "Vitamin C did not leave the 9 with the larger half")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_halves_what_is_left_of_an_already_halved_card',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        find_playing_card('King', 'Spades').ability.nominal_drain = 5
+        Balatest.play_hand { 'KS' }
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod * 2, "Vitamin C did not gain Xmult for only the King's remaining chips")
+        Balatest.assert_eq(find_playing_card('King', 'Spades'):get_chip_bonus(), 3, "Vitamin C did not halve the King's remaining 5 chips")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_leaves_cards_with_one_chip',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        find_playing_card('2', 'Spades').ability.nominal_drain = 1
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1, "Vitamin C gained Xmult from a card with 1 chip left")
+        Balatest.assert_eq(find_playing_card('2', 'Spades'):get_chip_bonus(), 1, "Vitamin C drained a card below 1 chip")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_ignores_unscored_cards',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        Balatest.play_hand { 'KS', '8H' }
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod * 5, "Vitamin C gained Xmult from an unscored card")
+        Balatest.assert_eq(find_playing_card('8', 'Hearts').ability.nominal_drain or 0, 0, "Vitamin C halved an unscored card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_does_not_halve_debuffed_cards',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        debuff_playing_cards('King', 'Spades')
+        Balatest.play_hand { 'KS', 'KC' }
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod * 5, "Vitamin C did not gain Xmult from only the undebuffed King")
+        Balatest.assert_eq(find_playing_card('King', 'Spades').ability.nominal_drain or 0, 0, "Vitamin C halved a debuffed card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_ignores_stone_cards',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    deck = { cards = {
+        { r = 'K', s = 'S' },
+        { r = '5', s = 'S', e = 'm_stone' },
+        { r = '3', s = 'H' },
+        { r = '4', s = 'D' } } },
+    execute = function()
+        Balatest.play_hand { 'KS', '5S' }
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod * 5, "Vitamin C gained Xmult from a Stone card, which has no rank")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_leaves_permanent_bonus_chips_alone',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        find_playing_card('King', 'Spades').ability.perma_bonus = 30
+        Balatest.play_hand { 'KS' }
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod * 5, "Vitamin C gained Xmult from permanent bonus chips")
+        Balatest.assert_eq(find_playing_card('King', 'Spades').ability.perma_bonus, 30, "Vitamin C halved permanent bonus chips")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'vitamin_c_scores_halved_cards_with_the_xmult_they_gave',
+    category = { 'jokers', 'jojolion', 'vitamin_c' },
+    jokers = { 'j_jojoker_vitamin_c' },
+    execute = function()
+        Balatest.play_hand { 'KS', 'KC' }
+    end,
+    assert = function()
+        Balatest.assert_chips(60, "Vitamin C did not apply its Xmult to the halved cards' hand") -- (10 base + 5 + 5) * 2 * X1.5
+    end
+}
+--#endregion

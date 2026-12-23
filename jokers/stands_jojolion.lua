@@ -626,7 +626,53 @@ local ozon_baby = {
     end
 }
 
+local vitamin_c = {
+    name = "vitamin_c",
+    rarity = 3,
+    cost = 8,
+    jtype = "Stand",
+    part = "jojolion",
+    conflicts = { dio_brando = "drains_the_same_base_chips", green_day = "drains_the_same_base_chips" },
+    similar = { jojoker.similar.CHIPS_INTO_MULT },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    config = { extra = { Xmult_mod = 0.05, Xmult = 1 } },
+    loc_vars = function(self, info_queue, center)
+        return {vars = {center.ability.extra.Xmult_mod, center.ability.extra.Xmult}}
+    end,
+    calculate = function(self, card, context)
+        -- Permanently halves the base chips of each scored card, adding xmult per removed chip
+        if context.before and not context.blueprint then
+            local total_drained = 0
+            for _, scoring_card in ipairs(context.scoring_hand) do
+                if not SMODS.has_no_rank(scoring_card) and not scoring_card.debuff then
+                    local remaining = scoring_card.base.nominal - (scoring_card.ability.nominal_drain or 0)
+                    local drained = math.max(0, math.floor(remaining / 2))
+                    scoring_card.ability.nominal_drain = (scoring_card.ability.nominal_drain or 0) + drained
+                    total_drained = total_drained + drained
+                end
+            end
+            if total_drained > 0 then
+                card.ability.extra.Xmult = card.ability.extra.Xmult + card.ability.extra.Xmult_mod * total_drained
+                jojoker.debug("Vitamin C: Drained "..total_drained.." chips from scored cards. Xmult is now "..card.ability.extra.Xmult)
+                return {
+                    message = localize('k_upgrade_ex'),
+                    colour = G.C.MULT
+                }
+            end
+        end
+
+        if context.joker_main and card.ability.extra.Xmult > 1 then
+            return {
+                message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.Xmult}},
+                Xmult_mod = card.ability.extra.Xmult
+            }
+        end
+    end
+}
+
 return {
     name = "Jojolion Stands Jokers",
-    list = { soft_and_wet, paper_moon_king, milagro_man, i_am_a_rock, california_king_bed, doctor_wu, wonder_of_u, paisley_park, space_trucking, fun_fun_fun, blue_hawaii, speed_king, awaking_iii_leaves, doggy_style, ozon_baby },
+    list = { soft_and_wet, paper_moon_king, milagro_man, i_am_a_rock, california_king_bed, doctor_wu, wonder_of_u, paisley_park, space_trucking, fun_fun_fun, blue_hawaii, speed_king, awaking_iii_leaves, doggy_style, ozon_baby, vitamin_c },
 }

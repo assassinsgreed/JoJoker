@@ -1721,6 +1721,17 @@ local loc = {
                     "Earn {C:money}X#2#{} money at {C:attention}cash out{}.",
                 }
             },
+            j_jojoker_vitamin_c = {
+                name = "Vitamin C",
+                text = {
+                    "Before scoring, permanently {C:attention}halves{}",
+                    "the base {C:chips}chips{} of scored cards.",
+                    "Gains {X:mult,C:white} X#1# {} per chip lost.",
+                },
+                in_play_text = {
+                    "{C:inactive}Currently: {X:mult,C:white} X#2# {}"
+                }
+            },
             -- Part 9: THE JOJOLands
             j_jojoker_smooth_operator = {
                 name = "Smooth Operators",
