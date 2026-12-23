@@ -1145,3 +1145,127 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Catch the Rainbow
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_suspends_the_chips_of_every_discarded_card',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    execute = function()
+        Balatest.discard { '3S', 'KS', 'AS' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.chips, 3 + 10 + 11, "Catch the Rainbow did not suspend the chips of each discarded card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_adds_suspended_chips_to_the_next_hand',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    execute = function()
+        Balatest.discard { '3S', '4S' }
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(5 + 2 + 3 + 4, "Catch the Rainbow did not add the suspended chips to the played hand") -- High Card (5) + 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_stacks_chips_across_discards',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    discards = 3,
+    execute = function()
+        Balatest.discard { '3S' }
+        Balatest.discard { '4S' }
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(5 + 2 + 3 + 4, "Catch the Rainbow did not stack chips from separate discards") -- High Card (5) + 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_spends_suspended_chips_on_one_hand_only',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.discard { '3S' }
+        Balatest.play_hand { '2S' }
+        Balatest.play_hand { '2H' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.chips, 0, "Catch the Rainbow kept its chips after a hand was played")
+        Balatest.assert_chips((5 + 2 + 3) + (5 + 2), "Catch the Rainbow added its chips to more than one hand") -- High Card (5) + 2, twice
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_counts_bonus_chips_on_discarded_cards',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    deck = { cards = {
+        { r = '2', s = 'S' }, { r = '3', s = 'S', e = 'm_bonus' }, { r = '5', s = 'C' } } },
+    execute = function()
+        Balatest.discard { '3S' }
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(5 + 2 + 3 + G.P_CENTERS.m_bonus.config.bonus, "Catch the Rainbow did not suspend the bonus chips of a discarded card") -- High Card (5) + 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_ignores_debuffed_discarded_cards',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    execute = function()
+        Balatest.q(function() debuff_playing_cards('King', 'Spades') end)
+        Balatest.discard { 'KS', '3S' }
+    end,
+    assert = function()
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.chips, 3, "Catch the Rainbow suspended the chips of a debuffed card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_resets_at_the_end_of_the_round',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    execute = function()
+        Balatest.discard { '3S' }
+        Balatest.end_round()
+    end,
+    assert = function()
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.chips, 0, "Catch the Rainbow kept its chips after the round ended")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_gives_nothing_without_a_discard',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow' },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(5 + 2, "Catch the Rainbow gave chips without a discard") -- High Card (5) + 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'catch_the_rainbow_still_pays_out_for_a_copy_to_its_right',
+    category = { 'jokers', 'steel_ball_run', 'catch_the_rainbow' },
+    jokers = { 'j_jojoker_catch_the_rainbow', 'j_jojoker_surface' },
+    execute = function()
+        Balatest.discard { '3S' }
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(5 + 2 + 3 * 2, "Catch the Rainbow spent or doubled its chips before Surface copied it") -- High Card (5) + 2
+    end
+}
+--#endregion

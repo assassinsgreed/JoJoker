@@ -125,6 +125,7 @@ LABELS = Labels(
         'resets_every_time_you_discard': 'resets every time you discard',
         'debuffs_face_cards': 'debuffs face cards',
         'debuffs_cards_left_in_hand': 'debuffs the cards left standing in hand, leaving nothing to retrigger',
+        'debuffs_cards_before_they_are_discarded': 'debuffs the cards left standing in hand, so discarding them suspends no chips',
         'keeps_offering_your_most_used': 'keeps offering your most-used tarot instead of new ones',
         'spends_your_money': 'spends your money',
         'can_reset_your_money_to': 'can reset your money to $0',

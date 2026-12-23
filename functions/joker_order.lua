@@ -114,6 +114,7 @@ jojoker.joker_order = {
     "burning_down_the_house",
     "c_moon",
     "california_king_bed",
+    "catch_the_rainbow",
     "cheap_trick",
     "chocolate_disco",
     "cinderella",

@@ -365,3 +365,10 @@ jd_def["j_jojoker_steven_steel"] = {
         card.joker_display_values.dollars = get_steven_steel_payout(card)
     end
 }
+
+jd_def["j_jojoker_catch_the_rainbow"] = {
+    text = {
+        { text = "+", colour = G.C.CHIPS },
+        { ref_table = "card.ability.extra", ref_value = "chips", retrigger_type = "chips", colour = G.C.CHIPS },
+    },
+}

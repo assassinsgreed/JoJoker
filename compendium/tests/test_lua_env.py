@@ -7,7 +7,7 @@ def find(mod, key):
 
 
 def test_loads_every_joker(mod):
-    assert len(mod.jokers) == 213
+    assert len(mod.jokers) == 214
 
 
 def test_order_is_collection_order(mod):

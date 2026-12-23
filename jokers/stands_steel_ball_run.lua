@@ -438,7 +438,7 @@ local scary_monsters = {
     jtype = "Stand",
     part = "steel_ball_run",
     themes = { core = { jojoker.themes.FRESH_HANDS }, support = { jojoker.themes.DEBUFFED_CARDS } },
-    conflicts = { echoes_act_1 = "debuffs_cards_left_in_hand" },
+    conflicts = { echoes_act_1 = "debuffs_cards_left_in_hand", catch_the_rainbow = "debuffs_cards_before_they_are_discarded" },
     blueprint_compat = true,
     perishable_compat = true,
     eternal_compat = true,
@@ -606,7 +606,56 @@ local cream_starter = {
     end
 }
 
+local catch_the_rainbow = {
+    name = "catch_the_rainbow",
+    rarity = 2,
+    cost = 6,
+    jtype = "Stand",
+    part = "steel_ball_run",
+    themes = { core = { jojoker.themes.DISCARDS } },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    config = { extra = { chips = 0 } },
+    loc_vars = function(self, info_queue, center)
+        return { vars = { center.ability.extra.chips } }
+    end,
+    calculate = function(self, card, context)
+        -- Suspends the chips of discarded cards, then adds them all to the next played hand
+        if context.pre_discard and not context.blueprint then
+            local suspended = 0
+            for _, discarded in ipairs(context.full_hand) do
+                if not discarded.debuff then
+                    suspended = suspended + joker_total_chips(discarded)
+                end
+            end
+            if suspended == 0 then return end
+
+            card.ability.extra.chips = card.ability.extra.chips + suspended
+            jojoker.debug("Catch the Rainbow: Suspended "..suspended.." chips from discarded cards.")
+            return {
+                message = localize('sound_suspended'),
+                colour = G.C.CHIPS,
+            }
+        end
+
+        if context.joker_main and card.ability.extra.chips > 0 then
+            jojoker.debug("Catch the Rainbow: Giving "..card.ability.extra.chips.." suspended chips.")
+            return {
+                message = localize{type = 'variable', key = 'a_chips', vars = {card.ability.extra.chips}},
+                colour = G.C.CHIPS,
+                chip_mod = card.ability.extra.chips,
+            }
+        end
+
+        -- Spent after scoring rather than on payout, so copies to the right still pay
+        if (context.after or (context.end_of_round and context.main_eval)) and not context.blueprint then
+            card.ability.extra.chips = 0
+        end
+    end
+}
+
 return {
     name = "Steel Ball Run Stand Jokers",
-    list = { mandom, chocolate_disco, oh_lonesome_me, hey_ya, tattoo_you, civil_war, ball_breaker, love_train, in_a_silent_way, d4c, tomb_of_the_boom, scary_monsters, boku_no_rhythm_wo_kiitekure, wired, cream_starter },
+    list = { mandom, chocolate_disco, oh_lonesome_me, hey_ya, tattoo_you, civil_war, ball_breaker, love_train, in_a_silent_way, d4c, tomb_of_the_boom, scary_monsters, boku_no_rhythm_wo_kiitekure, wired, cream_starter, catch_the_rainbow },
 }

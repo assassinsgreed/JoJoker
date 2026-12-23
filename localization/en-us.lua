@@ -1588,6 +1588,17 @@ local loc = {
                     "{C:inactive}Currently: {C:money}$#3#{}"
                 }
             },
+            j_jojoker_catch_the_rainbow = {
+                name = "Catch the Rainbow",
+                text = {
+                    "Suspends the {C:chips}chips{} of {C:attention}discarded{} cards,",
+                    "then adds them all to the next {C:attention}played hand{}.",
+                    "Resets at the end of the round.",
+                },
+                in_play_text = {
+                    "{C:inactive}Currently: {C:chips}+#1#{}"
+                }
+            },
             -- Part 8: Jojolion
             j_jojoker_soft_and_wet = {
                 name = "Soft & Wet",
@@ -1965,6 +1976,7 @@ local loc = {
             sound_yo_angelo = "Yo, Angelo.",
             sound_hail_2_u = "Hail 2 U!",
             sound_reshaped = "Reshaped!",
+            sound_suspended = "Suspended!",
 
             -- Common strings
             a_hand = "a hand",
