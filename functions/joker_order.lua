@@ -146,6 +146,7 @@ jojoker.joker_order = {
     "hey_ya",
     "hierophant_green",
     "highway_star",
+    "highway_to_hell",
     "horus",
     "i_am_a_rock",
     "in_a_silent_way",

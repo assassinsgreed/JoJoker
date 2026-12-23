@@ -1236,3 +1236,67 @@ get_hanged_man_reflections = function(full_hand, scoring_hand)
   end
   return reflections, total
 end
+
+jojoker_is_negative = function(card)
+  return card.edition and card.edition.negative or false
+end
+
+jojoker_highway_to_hell_target = function(highway_to_hell)
+  local target_id = highway_to_hell.ability.extra.target_id
+  if not target_id or not G.jokers then return nil end
+  for _, joker in ipairs(G.jokers.cards) do
+    if joker.sort_id == target_id and not joker.getting_sliced and not joker.removed then return joker end
+  end
+end
+
+-- Highway to Hells never target each other, or two could debuff one another forever
+jojoker_pick_highway_to_hell_target = function()
+  local candidates = {}
+  for _, joker in ipairs(G.jokers.cards) do
+    if joker.config.center.key ~= 'j_jojoker_highway_to_hell' and not jojoker_is_negative(joker)
+      and not joker.getting_sliced and not joker.removed then
+      candidates[#candidates + 1] = joker
+    end
+  end
+  return #candidates > 0 and pseudorandom_element(candidates, pseudoseed('highway_to_hell_target')) or nil
+end
+
+jojoker_release_highway_to_hell_target = function(highway_to_hell)
+  local target = jojoker_highway_to_hell_target(highway_to_hell)
+  if target and target.ability.debuff_sources and target.ability.debuff_sources.jojoker_highway_to_hell then
+    jojoker.debug("Highway to Hell: Restoring "..target.config.center.key)
+    SMODS.debuff_card(target, false, 'jojoker_highway_to_hell')
+  end
+end
+
+-- added_to_deck is false while Highway to Hell is debuffed or leaving, when its target must stay restored
+jojoker_update_highway_to_hell = function(highway_to_hell)
+  if not highway_to_hell.added_to_deck or highway_to_hell.getting_sliced then return end
+  local extra = highway_to_hell.ability.extra
+  local target = jojoker_highway_to_hell_target(highway_to_hell)
+  if target and jojoker_is_negative(target) then
+    jojoker_release_highway_to_hell_target(highway_to_hell)
+    target = nil
+  end
+  if not target then
+    target = jojoker_pick_highway_to_hell_target()
+    extra.target_id = target and target.sort_id or nil
+    if not target then return end
+    jojoker.debug("Highway to Hell: Targeting "..target.config.center.key)
+    target:juice_up()
+  end
+  -- Checked every update because transforming a joker clears its debuff sources
+  if not (target.ability.debuff_sources and target.ability.debuff_sources.jojoker_highway_to_hell) then
+    SMODS.debuff_card(target, true, 'jojoker_highway_to_hell')
+  end
+end
+
+-- The target can be lost between the roll and this event, in which case Highway to Hell survives and picks another
+jojoker_finish_highway_to_hell = function(self, card, context)
+  local target = jojoker_highway_to_hell_target(card)
+  if card.getting_sliced or card.removed or not target or jojoker_is_negative(target) then return end
+  jojoker.debug("Highway to Hell: Making "..target.config.center.key.." Negative and destroying itself")
+  jojoker_release_highway_to_hell_target(card)
+  target:set_edition('e_negative', true)
+  remove(self, card, context)
+end

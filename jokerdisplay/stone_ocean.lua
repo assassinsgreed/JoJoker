@@ -318,6 +318,17 @@ jd_def["j_jojoker_diver_down"] = {
     },
 }
 
+jd_def["j_jojoker_highway_to_hell"] = {
+    text = {
+        { ref_table = "card.ability.extra", ref_value = "numerator", retrigger_type = "numerator",  colour = G.C.GOLD },
+        { text = " in ", colour = G.C.GOLD },
+        { ref_table = "card.ability.extra", ref_value = "denominator", retrigger_type = "denominator",  colour = G.C.GOLD },
+    },
+    reminder_text = {
+        { text = "Debuffed -> Negative", colour = G.C.GREY, },
+    },
+}
+
 jd_def["j_jojoker_johngalli_a"] = {
     text = {
         { text = "Flipped Jokers", colour = G.C.GREY },

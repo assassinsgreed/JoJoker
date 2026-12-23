@@ -1321,6 +1321,15 @@ local loc = {
                     "into the {C:attention}rank{} and {C:attention}suit{} of a random one.",
                 },
             },
+            j_jojoker_highway_to_hell = {
+                name = "Highway to Hell",
+                alt_name = "Highway to Death",
+                text = {
+                    "{C:red}Debuffs{} a random non-{C:dark_edition}Negative{} {C:attention}Joker{}.",
+                    "{C:attention}#1# in #2#{} chance after blinds to make it",
+                    "{C:dark_edition}Negative{}, then {S:1.1,C:red,E:2}destroy{} itself.",
+                },
+            },
             j_jojoker_snail = {
                 name = "Snail",
                 text = {

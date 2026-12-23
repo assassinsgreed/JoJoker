@@ -926,3 +926,182 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Highway to Hell
+Balatest.TestPlay {
+    name = 'highway_to_hell_debuffs_another_joker',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_danny' },
+    execute = function()
+        Balatest.play_hand { '2H' }
+    end,
+    assert = function()
+        Balatest.assert(G.jokers.cards[2].debuff, "Highway to Hell did not debuff the other joker")
+        Balatest.assert_chips(5 + 2, "The debuffed joker still scored")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_debuffs_only_one_joker',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_danny', 'j_jojoker_kiss', 'j_jojoker_snail' },
+    execute = function()
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_debuffed_cards(G.jokers.cards), 1, "Highway to Hell did not debuff exactly one joker")
+        Balatest.assert(not G.jokers.cards[1].debuff, "Highway to Hell debuffed itself")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_makes_its_target_negative_and_destroys_itself',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss' },
+    execute = function()
+        G.jokers.cards[1].ability.extra.denominator = G.jokers.cards[1].ability.extra.numerator
+        Balatest.end_round()
+        Balatest.wait(2)
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.jokers.cards, 1, "Highway to Hell did not destroy itself")
+        Balatest.assert_eq(G.jokers.cards[1].config.center.key, 'j_jojoker_kiss', "Highway to Hell destroyed its target")
+        Balatest.assert(jojoker_is_negative(G.jokers.cards[1]), "Highway to Hell did not make its target Negative")
+        Balatest.assert(not G.jokers.cards[1].debuff, "The target stayed debuffed after becoming Negative")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_keeps_its_target_when_the_chance_misses',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss', 'j_jojoker_snail' },
+    execute = function()
+        G.jokers.cards[1].ability.extra.numerator = 0
+        Balatest.wait()
+        Balatest.q(function() highway_to_hell_first_target = G.jokers.cards[1].ability.extra.target_id end)
+        Balatest.next_round()
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.jokers.cards, 3, "Highway to Hell destroyed itself on a miss")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.target_id, highway_to_hell_first_target, "Highway to Hell changed targets on a miss")
+        Balatest.assert(jojoker_highway_to_hell_target(G.jokers.cards[1]).debuff, "The target was restored on a miss")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_picks_a_new_target_when_the_old_one_is_sold',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss', 'j_jojoker_snail' },
+    execute = function()
+        Balatest.wait()
+        Balatest.sell(function() return jojoker_highway_to_hell_target(G.jokers.cards[1]) end)
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.jokers.cards, 2, "The target was not sold")
+        Balatest.assert(G.jokers.cards[2].debuff, "Highway to Hell did not debuff a new joker after its target was sold")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_picks_a_new_target_when_the_old_one_is_destroyed',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss', 'j_jojoker_snail' },
+    execute = function()
+        Balatest.wait()
+        Balatest.q(function() jojoker_highway_to_hell_target(G.jokers.cards[1]):start_dissolve() end)
+        Balatest.wait(2)
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.jokers.cards, 2, "The target was not destroyed")
+        Balatest.assert(G.jokers.cards[2].debuff, "Highway to Hell did not debuff a new joker after its target was destroyed")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_restores_its_target_when_sold',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss' },
+    execute = function()
+        Balatest.wait()
+        Balatest.sell(function() return G.jokers.cards[1] end)
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.jokers.cards, 1, "Highway to Hell was not sold")
+        Balatest.assert(not G.jokers.cards[1].debuff, "The target stayed debuffed after Highway to Hell was sold")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_restores_its_target_while_debuffed',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss' },
+    execute = function()
+        Balatest.wait()
+        Balatest.q(function() SMODS.debuff_card(G.jokers.cards[1], true, 'highway_to_hell_test') end)
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert(G.jokers.cards[1].debuff, "Highway to Hell was not debuffed")
+        Balatest.assert(not G.jokers.cards[2].debuff, "The target stayed debuffed while Highway to Hell was debuffed")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_ignores_negative_jokers',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', { id = 'j_jojoker_kiss', edition = 'negative' } },
+    execute = function()
+        G.jokers.cards[1].ability.extra.denominator = G.jokers.cards[1].ability.extra.numerator
+        Balatest.end_round()
+        Balatest.wait(2)
+    end,
+    assert = function()
+        Balatest.assert_eq(#G.jokers.cards, 2, "Highway to Hell destroyed itself without a target")
+        Balatest.assert(not G.jokers.cards[2].debuff, "Highway to Hell debuffed a Negative joker")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_switches_when_its_target_becomes_negative',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss' },
+    execute = function()
+        Balatest.wait()
+        set_joker_edition(2, 'e_negative')
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert(not G.jokers.cards[2].debuff, "The target stayed debuffed after becoming Negative")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.target_id, nil, "Highway to Hell kept a Negative target")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_does_not_target_another_highway_to_hell',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_highway_to_hell' },
+    execute = function()
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_debuffed_cards(G.jokers.cards), 0, "Highway to Hell debuffed another Highway to Hell")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'highway_to_hell_keeps_its_target_after_reload',
+    category = { 'jokers', 'stone_ocean', 'highway_to_hell' },
+    jokers = { 'j_jojoker_highway_to_hell', 'j_jojoker_kiss', 'j_jojoker_snail' },
+    execute = function()
+        Balatest.wait()
+        Balatest.q(function() highway_to_hell_first_target = G.jokers.cards[1].ability.extra.target_id end)
+        Balatest.reload()
+    end,
+    assert = function()
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.target_id, highway_to_hell_first_target, "Highway to Hell changed targets after a reload")
+        Balatest.assert_eq(count_debuffed_cards(G.jokers.cards), 1, "Highway to Hell did not debuff exactly one joker after a reload")
+    end
+}
+--#endregion

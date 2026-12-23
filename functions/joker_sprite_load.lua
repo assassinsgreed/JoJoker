@@ -165,6 +165,7 @@ JokerSprites = {
         {name = "johngalli_a", base = {pos = {x = 0, y = 5}}, part_atlas = "stone_ocean" },
         {name = "diver_down", base = {pos = {x = 1, y = 5}}, part_atlas = "stone_ocean" },
         {name = "sons_of_dio", base = {pos = {x = 2, y = 5}}, part_atlas = "stone_ocean" },
+        {name = "highway_to_hell", base = {pos = {x = 3, y = 5}}, part_atlas = "stone_ocean" },
         -- Part 7: Steel Ball Run
         {name = "mandom", base = {pos = {x = 0, y = 0}}, part_atlas = "steel_ball_run" },
         {name = "the_fifth_lesson", base = {pos = {x = 1, y = 0}}, part_atlas = "steel_ball_run" },

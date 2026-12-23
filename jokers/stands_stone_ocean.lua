@@ -793,7 +793,53 @@ local diver_down = {
     end
 }
 
+local highway_to_hell = {
+    name = "highway_to_hell",
+    rarity = 2,
+    cost = 6,
+    jtype = "Stand",
+    part = "stone_ocean",
+    themes = { support = { jojoker.themes.LUCK, jojoker.themes.DEBUFFED_JOKERS, jojoker.themes.JOKER_DESTRUCTION, jojoker.themes.EXTRA_JOKERS } },
+    blueprint_compat = false,
+    perishable_compat = true,
+    eternal_compat = false,
+    config = { extra = { numerator = 1, denominator = 3 } },
+    loc_vars = function(self, info_queue, center)
+        return {
+            vars = { center.ability.extra.numerator, center.ability.extra.denominator }
+        }
+    end,
+    calculate = function(self, card, context)
+        -- Debuffs a random joker, with a chance after each blind to make it Negative and destroy itself
+        if context.end_of_round and context.main_eval and not context.game_over and not context.blueprint then
+            local target = jojoker_highway_to_hell_target(card)
+            if not target then return end
+            if SMODS.pseudorandom_probability(card, 'highway_to_hell', card.ability.extra.numerator, card.ability.extra.denominator, 'highway_to_hell') then
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                        jojoker_finish_highway_to_hell(self, card, context)
+                        return true
+                    end
+                }))
+                return {
+                    message = localize{type = 'name_text', set = 'Edition', key = 'e_negative'},
+                    colour = G.C.DARK_EDITION,
+                    message_card = target,
+                }
+            end
+        end
+    end,
+    update = function(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and card.area == G.jokers then
+            jojoker_update_highway_to_hell(card)
+        end
+    end,
+    remove_from_deck = function(self, card, from_debuff)
+        jojoker_release_highway_to_hell_target(card)
+    end
+}
+
 return {
     name = "Stone Ocean Stands Jokers",
-    list = { goo_goo_dolls, stone_free, made_in_heaven, dragons_dream, green_green_grass_of_home, survivor, foo_fighters, white_snake, burning_down_the_house, limp_bizkit, marilyn_manson, c_moon, planet_waves, kiss, jumpin_jack_flash, under_world, jailhouse_lock, weather_report, diver_down },
+    list = { goo_goo_dolls, stone_free, made_in_heaven, dragons_dream, green_green_grass_of_home, survivor, foo_fighters, white_snake, burning_down_the_house, limp_bizkit, marilyn_manson, c_moon, planet_waves, kiss, jumpin_jack_flash, under_world, jailhouse_lock, weather_report, diver_down, highway_to_hell },
 }

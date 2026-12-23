@@ -51,7 +51,7 @@ LABELS = Labels(
         'score_every_card': ('Score every card', 'Splash and Stone cards make every played card score, for jokers that pay per scored card.'),
         'debuffed_cards': ('Debuffed cards', 'Loccobarocco & Charlotte turns debuffed cards into chips; these debuff cards for it.'),
         'fresh_hands': ('Fresh hands', 'Scary Monsters debuffs cards left standing in hand; Tenore Sax shuffles them back into the deck after every hand, so nothing ever stands still.'),
-        'debuffed_jokers': ('Debuffed jokers', 'Left Side Ataxia debuffs its neighbours, so Boy II Man can steal from them at no extra cost; Oh! Lonesome Me keeps working while debuffed.'),
+        'debuffed_jokers': ('Debuffed jokers', 'Left Side Ataxia debuffs its neighbours, so Boy II Man and Highway to Hell can target them at no extra cost; Oh! Lonesome Me keeps working while debuffed.'),
         'perishable_jokers': ('Perishable jokers', 'White Album freezes Perishable countdowns, so jokers that pay off while Perishable keep paying forever.'),
         'joker_destruction': ('Joker destruction', 'Profit when jokers are destroyed; these do the destroying.'),
         'sell_value': ('Sell value', "Death Thirteen eats a joker's sell value; these build sell value up."),
