@@ -158,7 +158,7 @@ local tattoo_you = {
     cost = 7,
     jtype = "Stand",
     part = "steel_ball_run",
-    themes = { core = { jojoker.themes.JACK_DECK }, support = { jojoker.themes.JACKS, jojoker.themes.FACE_CARDS } },
+    themes = { core = { jojoker.themes.JACK_DECK }, support = { jojoker.themes.JACKS, jojoker.themes.FACE_CARDS, jojoker.themes.MELTING_FLESH } },
     similar = { jojoker.similar.RANK_CHANGERS },
     blueprint_compat = true,
     perishable_compat = true,

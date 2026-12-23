@@ -1054,3 +1054,146 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Ratt
+Balatest.TestPlay {
+    name = 'ratt_melts_each_scored_face_card_down_a_rank',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KS', 'KH' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('King'), 2, "Ratt did not melt both scored Kings")
+        Balatest.assert_eq(count_playing_cards('Queen'), 6, "Ratt did not turn the scored Kings into Queens")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1 + 2 * G.jokers.cards[1].ability.extra.Xmult_mod, "Ratt did not gain XMult for each melted card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_melts_jacks_into_tens',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'JS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('10', 'Spades'), 2, "Ratt did not melt the scored Jack into a 10")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1 + 1 * G.jokers.cards[1].ability.extra.Xmult_mod, "Ratt did not gain XMult for the melted Jack")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_scores_its_gain_from_the_next_hand',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KS', 'KH' }
+        Balatest.play_hand { '10S', '10H' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_chips(60 + 72, "Ratt did not score its XMult from the hand after the melt") -- Pair (10 + 20) x 2, then the same x 1.2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_ignores_number_cards_and_aces',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { '10S', '10H', 'AS', 'AH' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('10'), 4, "Ratt melted a 10")
+        Balatest.assert_eq(count_playing_cards('Ace'), 4, "Ratt melted an Ace")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1, "Ratt gained XMult without melting a face card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_ignores_unscored_face_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { '2S', '2H', 'KS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('King'), 4, "Ratt melted an unscored King")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1, "Ratt gained XMult from an unscored King")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_ignores_debuffed_face_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt' },
+    execute = function()
+        Balatest.q(function() debuff_playing_cards('King', 'Spades') end)
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('King'), 4, "Ratt melted a debuffed King")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1, "Ratt gained XMult from a debuffed King")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_melts_number_cards_with_paper_moon_king',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt', 'j_jojoker_paper_moon_king' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { '5S', '5H' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('4'), 6, "Ratt did not melt number cards counted as face cards")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1 + 2 * G.jokers.cards[1].ability.extra.Xmult_mod, "Ratt did not gain XMult for melted number cards")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_does_not_melt_twos_with_paper_moon_king',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt', 'j_jojoker_paper_moon_king' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { '2S', '2H' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('2'), 4, "Ratt melted a 2")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1, "Ratt gained XMult from a 2")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'ratt_does_not_melt_stone_cards_with_paper_moon_king',
+    category = { 'jokers', 'diamond_is_unbreakable', 'ratt' },
+    jokers = { 'j_jojoker_ratt', 'j_jojoker_paper_moon_king' },
+    deck = { cards = {
+        { r = 'K', s = 'C', e = 'm_stone' }, { r = '2', s = 'D' }, { r = '2', s = 'D' } } },
+    hand_size = 3,
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KC' }
+        Balatest.wait()
+    end,
+    assert = function()
+        Balatest.assert_eq(count_playing_cards('King'), 1, "Ratt melted a Stone card")
+        Balatest.assert_eq(G.jokers.cards[1].ability.extra.Xmult, 1, "Ratt gained XMult from a Stone card")
+    end
+}
+--#endregion

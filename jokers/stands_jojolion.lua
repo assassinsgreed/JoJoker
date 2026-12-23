@@ -83,7 +83,7 @@ local paper_moon_king = {
     cost = 5,
     jtype = "Stand",
     part = "jojolion",
-    themes = { core = { jojoker.themes.ALL_QUEEN_DECK }, support = { jojoker.themes.FACE_CARDS } },
+    themes = { core = { jojoker.themes.ALL_QUEEN_DECK }, support = { jojoker.themes.FACE_CARDS, jojoker.themes.MELTING_FLESH } },
     similar = { jojoker.similar.VANILLA_JOKER_RULES },
     blueprint_compat = true,
     perishable_compat = true,

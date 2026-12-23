@@ -329,3 +329,14 @@ jd_def["j_jojoker_boy_ii_man"] = {
         { ref_table = "card.ability.extra", ref_value = "chips", retrigger_type = "mult", colour = G.C.CHIPS },
     },
 }
+
+jd_def["j_jojoker_ratt"] = {
+    text = {
+        {
+            border_nodes = {
+                { text = "X" },
+                { ref_table = "card.ability.extra", ref_value = "Xmult", retrigger_type = "exp" }
+            }
+        }
+    },
+}

@@ -855,6 +855,18 @@ local loc = {
                     "cards {C:attention}held in hand{}."
                 }
             },
+            j_jojoker_ratt = {
+                name = "Ratt",
+                alt_name = "Ratz",
+                text = {
+                    "Scored {C:attention}face cards{} melt down",
+                    "{C:attention}1{} rank after scoring.",
+                    "Gains {X:mult,C:white} X#1# {} for each.",
+                },
+                in_play_text = {
+                    "{C:inactive}Currently: {X:mult,C:white} X#2# {}"
+                }
+            },
             -- Part 5: Golden Wind
             j_jojoker_sex_pistols = {
                 name = "Sex Pistols",
@@ -1977,6 +1989,7 @@ local loc = {
             sound_hail_2_u = "Hail 2 U!",
             sound_reshaped = "Reshaped!",
             sound_suspended = "Suspended!",
+            sound_melted = "Melted!",
 
             -- Common strings
             a_hand = "a hand",

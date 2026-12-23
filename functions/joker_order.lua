@@ -180,6 +180,7 @@ jojoker.joker_order = {
     "paper_moon_king",
     "planet_waves",
     "purple_haze",
+    "ratt",
     "red_hot_chili_pepper",
     "rolling_stones",
     "scary_monsters",

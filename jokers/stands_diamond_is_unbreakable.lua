@@ -261,7 +261,7 @@ local cinderella = {
     cost = 4,
     jtype = "Stand",
     part = "diamond_is_unbreakable",
-    themes = { support = { jojoker.themes.QUEENS, jojoker.themes.QUEENS_IN_HAND, jojoker.themes.FACE_CARDS } },
+    themes = { support = { jojoker.themes.QUEENS, jojoker.themes.QUEENS_IN_HAND, jojoker.themes.FACE_CARDS, jojoker.themes.MELTING_FLESH } },
     similar = { jojoker.similar.RANK_CHANGERS },
     blueprint_compat = true,
     perishable_compat = true,
@@ -754,7 +754,60 @@ local echoes_act_1 = {
     end
 }
 
+local ratt = {
+    name = "ratt",
+    rarity = 2,
+    cost = 6,
+    jtype = "Stand",
+    part = "diamond_is_unbreakable",
+    themes = { core = { jojoker.themes.MELTING_FLESH } },
+    conflicts = { santana = "melts_away_the_face_cards", suzi_q = "melts_away_the_face_cards", tequila_joseph = "melts_away_the_face_cards", tommy_gun = "melts_away_the_face_cards", yellow_temperance = "melts_away_the_face_cards", angelo = "melts_away_the_face_cards", kira_kosaku_kawajiri = "melts_away_the_face_cards", jumpin_jack_flash = "melts_away_the_face_cards" },
+    similar = { jojoker.similar.RANK_CHANGERS },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    config = { extra = { Xmult_mod = 0.1, Xmult = 1 } },
+    loc_vars = function(self, info_queue, center)
+        return {vars = { center.ability.extra.Xmult_mod, center.ability.extra.Xmult }}
+    end,
+    calculate = function(self, card, context)
+        -- Melts scored face cards down a rank after scoring, gaining xmult for each
+        if context.after and not context.blueprint then
+            local melted = 0
+            for _, scored_card in ipairs(get_ranked_cards(context.scoring_hand)) do
+                -- Pareidolia lets number cards melt too, so 2s must not wrap around to Aces
+                if scored_card:is_face() and scored_card:get_id() > 2 and not scored_card.getting_sliced then
+                    SMODS.modify_rank(scored_card, -1, true)
+                    melted = melted + 1
+                    G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.15, func = function()
+                        scored_card:set_sprites(nil, scored_card.config.card)
+                        scored_card:juice_up()
+                        return true
+                    end }))
+                end
+            end
+            if melted > 0 then
+                card.ability.extra.Xmult = card.ability.extra.Xmult + card.ability.extra.Xmult_mod * melted
+                jojoker.debug("Ratt: Melted "..melted.." scored face cards. Xmult is now "..card.ability.extra.Xmult)
+                return {
+                    message = localize('sound_melted'),
+                    colour = G.C.MULT
+                }
+            end
+        end
+
+        if context.joker_main and card.ability.extra.Xmult > 1 then
+            jojoker.debug("Ratt: Giving XMult of "..card.ability.extra.Xmult)
+            return {
+                message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.Xmult}},
+                colour = G.C.XMULT,
+                Xmult_mod = card.ability.extra.Xmult
+            }
+        end
+    end
+}
+
 return {
     name = "Diamond is Unbreakable Stand Jokers",
-    list = { red_hot_chili_pepper, the_hand, superfly, crazy_diamond, bad_company, cheap_trick, cinderella, atom_heart_father, surface, killer_queen, heavens_door, the_lock, harvest, echoes_act_3, aqua_necklace, highway_star, enigma, boy_ii_man, echoes_act_1 },
+    list = { red_hot_chili_pepper, the_hand, superfly, crazy_diamond, bad_company, cheap_trick, cinderella, atom_heart_father, surface, killer_queen, heavens_door, the_lock, harvest, echoes_act_3, aqua_necklace, highway_star, enigma, boy_ii_man, echoes_act_1, ratt },
 }

@@ -25,6 +25,7 @@ jojoker.themes = {
     ACES_AND_KINGS = "aces_and_kings",
     LOW_RANKS = "low_ranks",
     FACE_CARDS = "face_cards",
+    MELTING_FLESH = "melting_flesh",
     PAIRS = "pairs",
     TWO_PAIR_FULL_HOUSE = "two_pair_full_house",
     STRAIGHTS = "straights",
