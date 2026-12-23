@@ -1020,7 +1020,31 @@ local bastet = {
     end
 }
 
+local empress = {
+    name = "empress",
+    rarity = 1,
+    cost = 4,
+    jtype = "Stand",
+    part = "stardust_crusaders",
+    themes = { support = { jojoker.themes.DECK_GROWING } },
+    similar = { jojoker.similar.CARD_ADDED_EACH_BLIND },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    calculate = function(self, card, context)
+        -- Adds a random unenhanced card to the deck at the end of blinds
+        if context.end_of_round and context.main_eval then
+            local added = SMODS.add_card{ area = G.deck, set = "Base", key_append = "empress" }
+            jojoker.debug("Empress: Added "..added.base.name.." to the deck")
+
+            return {
+                message = localize("card_added")
+            }
+        end
+    end
+}
+
 return {
     name = "Stardust Crusaders Stand Jokers",
-    list = { magician_red, yellow_temperance, star_platinum, wheel_of_fortune, the_lovers, anubis, sethan, the_world, death_thirteen, tenore_sax, khnum, hierophant_green, the_fool, thoth, the_sun, hermit_purple, atum, horus, emperor, cream, judgement, silver_chariot, silver_chariot_armorless, osiris, hanged_man, bastet },
+    list = { magician_red, yellow_temperance, star_platinum, wheel_of_fortune, the_lovers, anubis, sethan, the_world, death_thirteen, tenore_sax, khnum, hierophant_green, the_fool, thoth, the_sun, hermit_purple, atum, horus, emperor, cream, judgement, silver_chariot, silver_chariot_armorless, osiris, hanged_man, bastet, empress },
 }

@@ -7,7 +7,7 @@ local goo_goo_dolls = {
     jtype = "Stand",
     part = "stone_ocean",
     themes = { core = { jojoker.themes.DECK_SHRINKING } },
-    conflicts = { bad_company = "wants_a_thinner_deck", doctor_wu = "wants_a_thinner_deck" },
+    conflicts = { bad_company = "wants_a_thinner_deck", doctor_wu = "wants_a_thinner_deck", empress = "wants_a_thinner_deck" },
     similar = { jojoker.similar.DECK_SIZE_COUNTERS },
     blueprint_compat = true,
     perishable_compat = true,

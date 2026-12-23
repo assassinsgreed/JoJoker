@@ -362,3 +362,9 @@ jd_def["j_jojoker_bastet"] = {
         { text = "Convert Steel Card", colour = G.C.GREY }
     },
 }
+
+jd_def["j_jojoker_empress"] = {
+    text = {
+        { text = "Unenhanced card after blind", colour = G.C.GREY },
+    },
+}

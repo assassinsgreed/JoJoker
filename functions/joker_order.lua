@@ -129,6 +129,7 @@ jojoker.joker_order = {
     "dragons_dream",
     "echoes_act_3",
     "emperor",
+    "empress",
     "enigma",
     "foo_fighters",
     "fun_fun_fun",

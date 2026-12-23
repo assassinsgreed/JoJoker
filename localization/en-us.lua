@@ -600,6 +600,13 @@ local loc = {
                     "card held in hand into {C:attention}Steel{}.",
                 }
             },
+            j_jojoker_empress = {
+                name = "Empress",
+                text = {
+                    "Adds a random {C:attention}unenhanced{} card",
+                    "to the deck at the end of blinds.",
+                }
+            },
             j_jojoker_avdol = {
                 name = "Muhammad Avdol",
                 text = {
