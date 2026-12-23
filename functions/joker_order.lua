@@ -30,6 +30,7 @@ jojoker.joker_order = {
     "josuke_higashikata_jjl",
     "kars_stopped_thinking",
     "kars_ultimate_lifeform",
+    "kira_kosaku_kawajiri",
     "leaky_eye_luca",
     "lisa_lisa",
     "loccobarocco_and_charlotte",

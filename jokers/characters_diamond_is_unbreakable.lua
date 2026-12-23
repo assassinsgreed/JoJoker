@@ -192,7 +192,33 @@ local hayato = {
     end
 }
 
+local kira_kosaku_kawajiri = {
+    name = "kira_kosaku_kawajiri",
+    rarity = 1,
+    cost = 4,
+    jtype = "Character",
+    part = "diamond_is_unbreakable",
+    themes = { core = { jojoker.themes.FACE_CARDS, jojoker.themes.DISCARDS }, support = { jojoker.themes.MONEY_HELD } },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    config = { extra = { money = 5, faces = 3 } },
+    loc_vars = function(self, info_queue, card)
+      return {vars = { card.ability.extra.money, card.ability.extra.faces }}
+    end,
+    calculate = function(self, card, context)
+        -- Gives money when enough face cards are discarded at once
+        if context.pre_discard then
+            local payout = get_kira_kosaku_kawajiri_payout(card, context.full_hand)
+            if payout > 0 then
+                jojoker.debug("Kira (Kosaku Kawajiri): Gave $"..payout.." for discarded face cards")
+                return { dollars = payout }
+            end
+        end
+    end
+}
+
 return {
     name = "Diamond is Unbreakable Character Jokers",
-    list = { shizuka, yoshikage_kira, reimi, angelo, hayato },
+    list = { shizuka, yoshikage_kira, reimi, angelo, hayato, kira_kosaku_kawajiri },
 }

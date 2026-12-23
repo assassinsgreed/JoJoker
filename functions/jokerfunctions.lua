@@ -790,6 +790,14 @@ get_hayato_xmult = function(card, hand_cards, played_cards)
   return 1 + card.ability.extra.xmult_mod * face_down
 end
 
+get_kira_kosaku_kawajiri_payout = function(card, discarded_cards)
+  local faces = 0
+  for _, discarded in ipairs(discarded_cards) do
+    if discarded:is_face() then faces = faces + 1 end
+  end
+  return faces >= card.ability.extra.faces and card.ability.extra.money or 0
+end
+
 jojoker_pull_rank_from_deck = function(rank_id)
   local matches = {}
   for _, deck_card in ipairs(G.deck.cards) do

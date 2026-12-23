@@ -154,6 +154,26 @@ jd_def["j_jojoker_hayato"] = {
     end
 }
 
+jd_def["j_jojoker_kira_kosaku_kawajiri"] = {
+    text = {
+        { text = "+$", colour = G.C.GOLD },
+        { ref_table = "card.joker_display_values", ref_value = "payout", retrigger_type = "mult", colour = G.C.GOLD },
+    },
+    reminder_text = {
+        { text = "(", colour = G.C.GREY },
+        { ref_table = "card.ability.extra", ref_value = "faces", colour = G.C.GREY },
+        { text = "+ faces discarded)", colour = G.C.GREY },
+    },
+    calc_function = function(card)
+        -- Face down cards are left out so the display doesn't reveal them
+        local visible_cards = {}
+        for _, highlighted in ipairs(G.hand.highlighted) do
+            if highlighted.facing ~= 'back' then visible_cards[#visible_cards + 1] = highlighted end
+        end
+        card.joker_display_values.payout = G.GAME.current_round.discards_left > 0 and get_kira_kosaku_kawajiri_payout(card, visible_cards) or 0
+    end
+}
+
 jd_def["j_jojoker_atom_heart_father"] = {
     text = {
         {

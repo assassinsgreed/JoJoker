@@ -714,6 +714,13 @@ local loc = {
                     "contributes to the played {C:attention}poker hand{} (excluding {C:attention}High Card{}).",
                 }
             },
+            j_jojoker_kira_kosaku_kawajiri = {
+                name = "Kira (Kosaku Kawajiri)",
+                text = {
+                    "Gives {C:money}$#1#{} if {C:attention}#2#{} or more",
+                    "{C:attention}face{} cards are discarded at once.",
+                }
+            },
             j_jojoker_atom_heart_father = {
                 name = "Atom Heart Father",
                 alt_name = "Heart Father",

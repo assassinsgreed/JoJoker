@@ -404,5 +404,89 @@ Balatest.TestPlay {
         Balatest.assert_eq(find_playing_card('King', 'Spades').ability.jojoker_played_face_down, nil, "Hayato left a face down mark on a played card")
     end
 }
+--#endregion
 
+--#region Kira (Kosaku Kawajiri)
+Balatest.TestPlay {
+    name = 'kira_kosaku_kawajiri_gives_money_when_3_face_cards_are_discarded',
+    category = { 'jokers', 'diamond_is_unbreakable', 'kira_kosaku_kawajiri' },
+    jokers = { 'j_jojoker_kira_kosaku_kawajiri' },
+    dollars = 0,
+    execute = function()
+        Balatest.discard { 'JS', 'QS', 'KS' }
+    end,
+    assert = function()
+        Balatest.assert_dollars(G.jokers.cards[1].ability.extra.money, "Kira did not pay out for 3 discarded face cards")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'kira_kosaku_kawajiri_pays_once_when_more_than_3_face_cards_are_discarded',
+    category = { 'jokers', 'diamond_is_unbreakable', 'kira_kosaku_kawajiri' },
+    jokers = { 'j_jojoker_kira_kosaku_kawajiri' },
+    dollars = 0,
+    execute = function()
+        Balatest.discard { 'JS', 'QS', 'KS', 'KH', '2S' }
+    end,
+    assert = function()
+        Balatest.assert_dollars(G.jokers.cards[1].ability.extra.money, "Kira did not pay out exactly once for 4 discarded face cards")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'kira_kosaku_kawajiri_pays_for_each_qualifying_discard',
+    category = { 'jokers', 'diamond_is_unbreakable', 'kira_kosaku_kawajiri' },
+    jokers = { 'j_jojoker_kira_kosaku_kawajiri' },
+    dollars = 0,
+    discards = 2,
+    execute = function()
+        Balatest.discard { 'JS', 'QS', 'KS' }
+        Balatest.discard { 'JH', 'QH', 'KH' }
+    end,
+    assert = function()
+        Balatest.assert_dollars(G.jokers.cards[1].ability.extra.money * 2, "Kira did not pay out for each qualifying discard")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'kira_kosaku_kawajiri_does_not_pay_for_2_face_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'kira_kosaku_kawajiri' },
+    jokers = { 'j_jojoker_kira_kosaku_kawajiri' },
+    dollars = 0,
+    execute = function()
+        Balatest.discard { 'QS', 'KS', 'AS', '10S', '2S' }
+    end,
+    assert = function()
+        Balatest.assert_dollars(0, "Kira paid out for only 2 discarded face cards")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'kira_kosaku_kawajiri_does_not_add_up_face_cards_across_discards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'kira_kosaku_kawajiri' },
+    jokers = { 'j_jojoker_kira_kosaku_kawajiri' },
+    dollars = 0,
+    discards = 2,
+    execute = function()
+        Balatest.discard { 'QS', 'KS' }
+        Balatest.discard { 'QH', 'KH' }
+    end,
+    assert = function()
+        Balatest.assert_dollars(0, "Kira counted face cards from separate discards together")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'kira_kosaku_kawajiri_does_not_pay_for_played_face_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'kira_kosaku_kawajiri' },
+    jokers = { 'j_jojoker_kira_kosaku_kawajiri' },
+    dollars = 0,
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'JS', 'QS', 'KS' }
+    end,
+    assert = function()
+        Balatest.assert_dollars(0, "Kira paid out for played face cards")
+    end
+}
 --#endregion
