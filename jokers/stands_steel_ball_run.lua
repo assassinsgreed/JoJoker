@@ -438,6 +438,7 @@ local scary_monsters = {
     jtype = "Stand",
     part = "steel_ball_run",
     themes = { core = { jojoker.themes.FRESH_HANDS }, support = { jojoker.themes.DEBUFFED_CARDS } },
+    conflicts = { echoes_act_1 = "debuffs_cards_left_in_hand" },
     blueprint_compat = true,
     perishable_compat = true,
     eternal_compat = true,

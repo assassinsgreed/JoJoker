@@ -728,7 +728,33 @@ local boy_ii_man = {
     end
 }
 
+local echoes_act_1 = {
+    name = "echoes_act_1",
+    rarity = 2,
+    cost = 5,
+    jtype = "Stand",
+    part = "diamond_is_unbreakable",
+    themes = { core = { jojoker.themes.HAND_SIZE, jojoker.themes.HELD_IN_HAND }, support = { jojoker.themes.STEEL_GOLD_CARDS } },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    config = { extra = { retriggers = 1 } },
+    calculate = function(self, card, context)
+        -- Retriggers the effects of cards held in hand, both during scoring and at end of round
+        if context.repetition and context.cardarea == G.hand
+            -- Held cards with no effect have nothing to repeat
+            and (next(context.card_effects[1]) or #context.card_effects > 1) then
+            jojoker.debug("Echoes Act 1: Retriggering a card held in hand")
+            return {
+                message = localize('k_again_ex'),
+                repetitions = card.ability.extra.retriggers,
+                card = card
+            }
+        end
+    end
+}
+
 return {
     name = "Diamond is Unbreakable Stand Jokers",
-    list = { red_hot_chili_pepper, the_hand, superfly, crazy_diamond, bad_company, cheap_trick, cinderella, atom_heart_father, surface, killer_queen, heavens_door, the_lock, harvest, echoes_act_3, aqua_necklace, highway_star, enigma, boy_ii_man },
+    list = { red_hot_chili_pepper, the_hand, superfly, crazy_diamond, bad_company, cheap_trick, cinderella, atom_heart_father, surface, killer_queen, heavens_door, the_lock, harvest, echoes_act_3, aqua_necklace, highway_star, enigma, boy_ii_man, echoes_act_1 },
 }

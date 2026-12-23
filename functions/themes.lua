@@ -8,6 +8,7 @@ jojoker.themes = {
     REPEAT_HAND = "repeat_hand",
     DISCARDS = "discards",
     HAND_SIZE = "hand_size",
+    HELD_IN_HAND = "held_in_hand",
     MADE_IN_HEAVEN = "made_in_heaven",
     EXTRA_ROUNDS = "extra_rounds",
     HEARTS = "hearts",

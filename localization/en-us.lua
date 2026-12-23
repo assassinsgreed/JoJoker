@@ -836,7 +836,6 @@ local loc = {
                     "multiple times.",
                 },
             },
-            -- Part 5: Golden Wind
             j_jojoker_boy_ii_man = {
                 name = "Boy II Man",
                 alt_name = "Boys Man Man",
@@ -848,6 +847,15 @@ local loc = {
                     "{C:inactive}Currently: {C:chips}+#2#{}"
                 }
             },
+            j_jojoker_echoes_act_1 = {
+                name = "Echoes Act 1",
+                alt_name = "Reverb Act 1",
+                text = {
+                    "Retriggers all effects of",
+                    "cards {C:attention}held in hand{}."
+                }
+            },
+            -- Part 5: Golden Wind
             j_jojoker_sex_pistols = {
                 name = "Sex Pistols",
                 alt_name = "Six Bullets",

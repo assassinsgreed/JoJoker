@@ -314,6 +314,15 @@ jd_def["j_jojoker_earth_wind_and_fire"] = {
     },
 }
 
+jd_def["j_jojoker_echoes_act_1"] = {
+    text = {
+        { text = "Retrigger held cards", colour = G.C.GREY },
+    },
+    retrigger_function = function(playing_card, scoring_hand, held_in_hand, joker_card)
+        return held_in_hand and joker_card.ability.extra.retriggers or 0
+    end,
+}
+
 jd_def["j_jojoker_boy_ii_man"] = {
     text = {
         { text = "+", colour = G.C.CHIPS },

@@ -971,3 +971,86 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Echoes Act 1
+Balatest.TestPlay {
+    name = 'echoes_act_1_retriggers_a_steel_card_held_in_hand',
+    category = { 'jokers', 'diamond_is_unbreakable', 'echoes_act_1' },
+    jokers = { 'j_jojoker_echoes_act_1' },
+    deck = { cards = {
+        { r = '2', s = 'S' },
+        { r = '3', s = 'H', e = 'm_steel' },
+        { r = '5', s = 'C' } } },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(math.floor(7 * 1.5 ^ 2), "Echoes Act 1 did not retrigger the held Steel card") -- High Card (5) + 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'echoes_act_1_retriggers_every_steel_card_held_in_hand',
+    category = { 'jokers', 'diamond_is_unbreakable', 'echoes_act_1' },
+    jokers = { 'j_jojoker_echoes_act_1' },
+    deck = { cards = {
+        { r = '2', s = 'S' },
+        { r = '3', s = 'H', e = 'm_steel' },
+        { r = '4', s = 'H', e = 'm_steel' },
+        { r = '5', s = 'C' } } },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(math.floor(7 * 1.5 ^ 4), "Echoes Act 1 did not retrigger each held Steel card") -- High Card (5) + 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'echoes_act_1_retriggers_gold_cards_held_at_end_of_round',
+    category = { 'jokers', 'diamond_is_unbreakable', 'echoes_act_1' },
+    jokers = { 'j_jojoker_echoes_act_1' },
+    deck = { cards = {
+        { r = '2', s = 'S' },
+        { r = '3', s = 'H', e = 'm_gold' },
+        { r = '5', s = 'C' } } },
+    execute = function()
+        Balatest.end_round()
+    end,
+    assert = function()
+        Balatest.assert_dollars(2 * G.P_CENTERS.m_gold.config.h_dollars, "Echoes Act 1 did not retrigger the held Gold card at end of round")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'echoes_act_1_retriggers_joker_effects_on_held_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'echoes_act_1' },
+    jokers = { 'j_jojoker_echoes_act_1', 'j_jojoker_wall_eyes' },
+    deck = { cards = {
+        { r = '2', s = 'S' },
+        { r = '3', s = 'H', e = 'm_stone' },
+        { r = '5', s = 'C' } } },
+    execute = function()
+        Balatest.end_round()
+    end,
+    assert = function()
+        Balatest.assert_dollars(2 * G.jokers.cards[2].ability.extra.dollars, "Echoes Act 1 did not retrigger Wall Eyes' payout for the held Stone card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'echoes_act_1_does_not_retrigger_scored_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'echoes_act_1' },
+    jokers = { 'j_jojoker_echoes_act_1' },
+    deck = { cards = {
+        { r = '2', s = 'S' },
+        { r = '3', s = 'H' },
+        { r = '5', s = 'C' } } },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(7, "Echoes Act 1 retriggered a scored card") -- High Card (5) + 2
+    end
+}
+--#endregion

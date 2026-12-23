@@ -75,7 +75,7 @@ local wall_eyes = {
     cost = 6,
     jtype = "Effect",
     part = "jojolion",
-    themes = { support = { jojoker.themes.STONE_CARDS } },
+    themes = { support = { jojoker.themes.STONE_CARDS, jojoker.themes.HELD_IN_HAND } },
     blueprint_compat = true,
     perishable_compat = true,
     eternal_compat = true,

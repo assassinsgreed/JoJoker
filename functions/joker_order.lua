@@ -127,6 +127,7 @@ jojoker.joker_order = {
     "doctor_wu",
     "doggy_style",
     "dragons_dream",
+    "echoes_act_1",
     "echoes_act_3",
     "emperor",
     "empress",
