@@ -562,7 +562,7 @@ local cream_starter = {
     cost = 7,
     jtype = "Stand",
     part = "steel_ball_run",
-    conflicts = { tommy_gun = "shifts_scored_cards_out_of_the_ranks", little_feet = "shifts_scored_cards_out_of_the_ranks" },
+    conflicts = { tommy_gun = "shifts_scored_cards_out_of_the_ranks", little_feet = "shifts_scored_cards_out_of_the_ranks", man_in_the_mirror = "shifts_scored_cards_out_of_the_ranks" },
     similar = { jojoker.similar.RANK_CHANGERS },
     blueprint_compat = true,
     perishable_compat = true,

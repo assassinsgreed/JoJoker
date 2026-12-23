@@ -1065,6 +1065,14 @@ local loc = {
                     "{C:inactive}Currently: {X:mult,C:white} X#3# {}"
                 }
             },
+            j_jojoker_man_in_the_mirror = {
+                name = "Man in the Mirror",
+                alt_name = "Mirror Man",
+                text = {
+                    "Scored cards give the base {C:chips}chips{} of their {C:attention}opposite{} rank.",
+                    "{C:inactive}(Ace and 2, King and 3, etc.)"
+                }
+            },
             j_jojoker_seven_page_muda = {
                 name = "Seven Page Muda",
                 text = {

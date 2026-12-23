@@ -851,7 +851,20 @@ local green_day = {
     end
 }
 
+-- Mirrors base chips through get_base_chips, which every chip source reads
+local man_in_the_mirror = {
+    name = "man_in_the_mirror",
+    rarity = 1,
+    cost = 4,
+    jtype = "Stand",
+    part = "golden_wind",
+    themes = { support = { jojoker.themes.LOW_RANKS } },
+    blueprint_compat = false,
+    perishable_compat = true,
+    eternal_compat = true,
+}
+
 return {
     name = "Golden Wind Stand Jokers",
-    list = { sex_pistols, grateful_dead, spice_girl, sticky_fingers, gold_experience, gold_experience_requiem, king_crimson, moody_blues, baby_face, little_feet, black_sabbath, rolling_stones, notorious_big, white_album, aerosmith, purple_haze, talking_head, metallica, silver_chariot_requiem, green_day },
+    list = { sex_pistols, grateful_dead, spice_girl, sticky_fingers, gold_experience, gold_experience_requiem, king_crimson, moody_blues, baby_face, little_feet, black_sabbath, rolling_stones, notorious_big, white_album, aerosmith, purple_haze, talking_head, metallica, silver_chariot_requiem, green_day, man_in_the_mirror },
 }

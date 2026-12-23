@@ -143,10 +143,27 @@ pick_random_hand_type = function()
   return nil
 end
 
+-- Man in the Mirror gives cards the base chips of their opposite rank (Ace and 2, King and 3, ...)
+get_base_chips = function(card)
+  if SMODS.has_no_rank(card) or not next(SMODS.find_card('j_jojoker_man_in_the_mirror')) then
+    return card.base.nominal
+  end
+  local opposite_id = SMODS.Ranks['Ace'].id + SMODS.Ranks['2'].id - card:get_id()
+  for _, rank in pairs(SMODS.Ranks) do
+    if rank.id == opposite_id then return rank.nominal end
+  end
+  return card.base.nominal
+end
+
+-- Drain is capped by the card's own rank, so it can exceed the chips of a mirrored one
+get_drained_base_chips = function(card)
+  return math.max(1, get_base_chips(card) - (card.ability.nominal_drain or 0))
+end
+
 joker_total_chips = function(card)
   local total_chips = (card.ability.bonus) + (card.ability.perma_bonus or 0)
   if card.ability.effect ~= 'Stone Card' and not card.config.center.replace_base_card then
-    total_chips = total_chips + (card.base.nominal)
+    total_chips = total_chips + get_base_chips(card)
   end
   if card.edition then
     total_chips = total_chips + (card.edition.chips or 0)
@@ -730,7 +747,7 @@ end
 get_under_world_card_chips = function(card, playing_card)
   if SMODS.has_no_rank(playing_card) then return 0 end
   local hands = card.ability.extra.rank_hands[playing_card:get_id()] or 0
-  return playing_card.base.nominal * (card.ability.extra.xchips_mod ^ hands - 1)
+  return get_base_chips(playing_card) * (card.ability.extra.xchips_mod ^ hands - 1)
 end
 
 get_under_world_rank_table = function(card)

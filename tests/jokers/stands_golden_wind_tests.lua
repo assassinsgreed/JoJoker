@@ -1292,3 +1292,146 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Man in the Mirror
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_scores_a_2_as_an_ace',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(16, "Man in the Mirror did not give a 2 the chips of an Ace") -- (5 base + 11) * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_scores_an_ace_as_a_2',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        Balatest.play_hand { 'AS' }
+    end,
+    assert = function()
+        Balatest.assert_chips(7, "Man in the Mirror did not give an Ace the chips of a 2") -- (5 base + 2) * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_mirrors_each_scored_card',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        Balatest.play_hand { '2S', '2H' }
+    end,
+    assert = function()
+        Balatest.assert_chips(64, "Man in the Mirror did not mirror both scored 2s") -- (10 base + 11 + 11) * 2
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_mirrors_every_rank',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+    end,
+    assert = function()
+        local mirrored = { ['2'] = 11, ['3'] = 10, ['4'] = 10, ['5'] = 10, ['6'] = 10, ['7'] = 9, ['8'] = 8,
+            ['9'] = 7, ['10'] = 6, Jack = 5, Queen = 4, King = 3, Ace = 2 }
+        for rank, chips in pairs(mirrored) do
+            local playing_card = find_playing_card(rank, 'Spades')
+            Balatest.assert_eq(playing_card:get_chip_bonus(), chips, "Man in the Mirror gave the wrong chips for rank "..rank)
+            Balatest.assert_eq(joker_total_chips(playing_card), chips, "Jokers read unmirrored chips for rank "..rank)
+        end
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_keeps_bonus_chips',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    deck = { cards = {
+        { r = '2', s = 'S', e = 'm_bonus' },
+        { r = '3', s = 'H' },
+        { r = '4', s = 'D' } } },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(46, "Man in the Mirror changed the chips of a Bonus Card") -- (5 base + 11 + 30 bonus) * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_ignores_stone_cards',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    deck = { cards = {
+        { r = '2', s = 'S', e = 'm_stone' },
+        { r = '3', s = 'H' },
+        { r = '4', s = 'D' } } },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(55, "Man in the Mirror changed the chips of a Stone Card") -- (5 base + 50 stone) * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_does_not_score_debuffed_cards',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        debuff_playing_cards('2', 'Spades')
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(5, "Man in the Mirror gave chips for a debuffed card") -- 5 base * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_does_nothing_while_debuffed',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        Balatest.q(function()
+            SMODS.debuff_card(G.jokers.cards[1], true, 'balatest')
+            return true
+        end)
+        Balatest.wait()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(7, "Man in the Mirror mirrored chips while debuffed") -- (5 base + 2) * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_does_not_cancel_out_with_a_second_copy',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror', 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        Balatest.play_hand { '2S' }
+    end,
+    assert = function()
+        Balatest.assert_chips(16, "Man in the Mirror was undone by a second copy") -- (5 base + 11) * 1
+    end
+}
+
+Balatest.TestPlay {
+    name = 'man_in_the_mirror_keeps_drained_cards_at_1_chip_or_more',
+    category = { 'jokers', 'golden_wind', 'man_in_the_mirror' },
+    jokers = { 'j_jojoker_man_in_the_mirror' },
+    execute = function()
+        find_playing_card('King', 'Spades').ability.nominal_drain = 9
+        Balatest.play_hand { 'KS' }
+    end,
+    assert = function()
+        Balatest.assert_chips(6, "Man in the Mirror let a drained King drop below 1 chip") -- (5 base + 1) * 1
+        Balatest.assert_eq(find_playing_card('King', 'Spades').ability.nominal_drain, 9, "Man in the Mirror changed how much the King was drained")
+    end
+}
+--#endregion

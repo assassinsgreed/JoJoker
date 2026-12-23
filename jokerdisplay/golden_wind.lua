@@ -319,6 +319,12 @@ jd_def["j_jojoker_green_day"] = {
     },
 }
 
+jd_def["j_jojoker_man_in_the_mirror"] = {
+    text = {
+        { text = "Opposite rank chips", colour = G.C.CHIPS },
+    },
+}
+
 jd_def["j_jojoker_silver_chariot_requiem"] = {
     text = {
         { text = "Enhance highest, randomize ranks", colour = G.C.GREY },

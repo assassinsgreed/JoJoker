@@ -161,6 +161,7 @@ jojoker.joker_order = {
     "love_train",
     "made_in_heaven",
     "magician_red",
+    "man_in_the_mirror",
     "mandom",
     "marilyn_manson",
     "metallica",
