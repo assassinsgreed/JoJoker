@@ -867,6 +867,18 @@ local loc = {
                     "{C:inactive}Currently: {X:mult,C:white} X#2# {}"
                 }
             },
+            j_jojoker_stray_cat = {
+                name = "Stray Cat",
+                alt_name = "Feral Cat",
+                text = {
+                    "Gains {X:mult,C:white} X#1# {} for each scored {C:hearts}Heart{} or {C:diamonds}Diamond{}.",
+                    "Falls asleep if a {C:spades}Spade{} or {C:clubs}Club{} scores,",
+                    "giving no Mult until the next blind.",
+                },
+                in_play_text = {
+                    "{C:inactive}Currently: {X:mult,C:white} X#2# {C:inactive} (#3#)"
+                }
+            },
             -- Part 5: Golden Wind
             j_jojoker_sex_pistols = {
                 name = "Sex Pistols",
@@ -1990,11 +2002,15 @@ local loc = {
             sound_reshaped = "Reshaped!",
             sound_suspended = "Suspended!",
             sound_melted = "Melted!",
+            sound_zzz = "Zzz...",
+            sound_meow = "Meow!",
 
             -- Common strings
             a_hand = "a hand",
             undecided = "undecided",
             none_used = "none",
+            asleep = "asleep",
+            awake = "awake",
             shuffled = "Shuffled!",
             chips = "chips",
             xmult = "Xmult",

@@ -340,3 +340,24 @@ jd_def["j_jojoker_ratt"] = {
         }
     },
 }
+
+jd_def["j_jojoker_stray_cat"] = {
+    text = {
+        {
+            border_nodes = {
+                { text = "X" },
+                { ref_table = "card.joker_display_values", ref_value = "Xmult", retrigger_type = "exp" }
+            }
+        }
+    },
+    reminder_text = {
+        { text = "(", colour = G.C.GREY },
+        { ref_table = "card.joker_display_values", ref_value = "state", colour = G.C.GREY },
+        { text = ")", colour = G.C.GREY },
+    },
+    calc_function = function(card)
+        local asleep = card.ability.extra.asleep
+        card.joker_display_values.Xmult = asleep and 1 or card.ability.extra.Xmult
+        card.joker_display_values.state = localize(asleep and 'asleep' or 'awake')
+    end
+}

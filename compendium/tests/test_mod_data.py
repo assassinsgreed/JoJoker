@@ -48,6 +48,10 @@ def test_review_round_synergies(rel):
     assert {"paisley_park", "in_a_silent_way"} <= flat(partners(rel, "smokey"))
 
 
+def test_stray_cat_pairs_only_with_red_card_jokers(rel):
+    assert flat(partners(rel, "stray_cat")) == {"voice_of_love", "crazy_diamond", "the_lovers", "white_snake"}
+
+
 def test_similar_groups(rel):
     assert [s["keys"] for s in rel[0]["epitaph"].similar] == [["turbo_eyes"]]
     assert rel[0]["khnum"].similar[0]["keys"] == ["surface"]
@@ -55,6 +59,6 @@ def test_similar_groups(rel):
 
 def test_counts_match_themes_doc(mod):
     themes = {t for j in mod.jokers for t in j.themes_core + j.themes_support}
-    assert len(themes) == 64
+    assert len(themes) == 65
     assert sum(len(j.conflicts) for j in mod.jokers) == 153
     assert len({g for j in mod.jokers for g in j.similar}) == 27

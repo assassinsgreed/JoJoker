@@ -6,7 +6,7 @@ local voice_of_love = {
     cost = 5,
     jtype = "Effect",
     part = "diamond_is_unbreakable",
-    themes = { core = { jojoker.themes.HEARTS } },
+    themes = { core = { jojoker.themes.HEARTS }, support = { jojoker.themes.RED_CARDS } },
     similar = { jojoker.similar.SUIT_MULT },
     blueprint_compat = true,
     perishable_compat = true,

@@ -286,7 +286,7 @@ local white_snake = {
     cost = 6,
     jtype = "Stand",
     part = "stone_ocean",
-    themes = { support = { jojoker.themes.LUCK, jojoker.themes.HEARTS, jojoker.themes.DIAMONDS, jojoker.themes.CLUBS, jojoker.themes.SPADES, jojoker.themes.SUIT_VARIETY, jojoker.themes.FLUSHES, jojoker.themes.ENHANCEMENT_EATERS } },
+    themes = { support = { jojoker.themes.LUCK, jojoker.themes.HEARTS, jojoker.themes.DIAMONDS, jojoker.themes.CLUBS, jojoker.themes.SPADES, jojoker.themes.RED_CARDS, jojoker.themes.SUIT_VARIETY, jojoker.themes.FLUSHES, jojoker.themes.ENHANCEMENT_EATERS } },
     similar = { jojoker.similar.CHANCE_TO_UPGRADE_SCORED_CARDS },
     blueprint_compat = true,
     perishable_compat = true,

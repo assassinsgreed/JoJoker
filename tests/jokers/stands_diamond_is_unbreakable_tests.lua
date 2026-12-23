@@ -1197,3 +1197,160 @@ Balatest.TestPlay {
     end
 }
 --#endregion
+
+--#region Stray Cat
+Balatest.TestPlay {
+    name = 'stray_cat_gains_and_gives_xmult_for_each_scored_red_card',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KH', 'KD' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod + extra.Xmult_mod, "Stray Cat did not gain XMult for each scored red card")
+        Balatest.assert_chips(63, "Stray Cat did not score its XMult") -- Pair (10 + 20) x 2 x 1.06, floored
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_falls_asleep_when_a_spade_scores',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KH', 'KS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(extra.asleep, "Stray Cat did not fall asleep")
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod, "Stray Cat did not gain XMult from the red card scored alongside a Spade")
+        Balatest.assert_chips(60, "Stray Cat gave XMult while asleep")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_falls_asleep_when_a_club_scores',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KC' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(extra.asleep, "Stray Cat did not fall asleep")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_stays_asleep_but_keeps_growing_for_the_rest_of_the_blind',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KH', 'KS' }
+        Balatest.play_hand { 'QH', 'QD' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(extra.asleep, "Stray Cat woke up before the next blind")
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod + extra.Xmult_mod + extra.Xmult_mod, "Stray Cat did not gain XMult while asleep")
+        Balatest.assert_chips(120, "Stray Cat gave XMult while asleep")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_wakes_up_on_the_next_blind_with_its_xmult',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        Balatest.play_hand { 'KH', 'KS' }
+        Balatest.next_round()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KH', 'KD' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(not extra.asleep, "Stray Cat did not wake up on the next blind")
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod + extra.Xmult_mod + extra.Xmult_mod, "Stray Cat lost its XMult by sleeping")
+        Balatest.assert_chips(65, "Stray Cat did not score its XMult after waking up") -- Pair (10 + 20) x 2 x 1.09, floored
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_ignores_unscored_black_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KH', 'KD', '2S' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(not extra.asleep, "Stray Cat fell asleep to an unscored Spade")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_ignores_debuffed_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    execute = function()
+        Balatest.q(function() debuff_playing_cards('King') end)
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KH', 'KS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(not extra.asleep, "Stray Cat fell asleep to a debuffed Spade")
+        Balatest.assert_eq(extra.Xmult, 1, "Stray Cat gained XMult from a debuffed Heart")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_counts_wild_cards_as_red',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    deck = { cards = {
+        { r = 'K', s = 'S', e = 'm_wild' }, { r = '2', s = 'D' }, { r = '2', s = 'D' } } },
+    hand_size = 3,
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(not extra.asleep, "Stray Cat fell asleep to a Wild Card")
+        Balatest.assert_eq(extra.Xmult, 1 + extra.Xmult_mod, "Stray Cat did not gain XMult from a Wild Card")
+    end
+}
+
+Balatest.TestPlay {
+    name = 'stray_cat_ignores_stone_cards',
+    category = { 'jokers', 'diamond_is_unbreakable', 'stray_cat' },
+    jokers = { 'j_jojoker_stray_cat' },
+    deck = { cards = {
+        { r = 'K', s = 'S', e = 'm_stone' }, { r = '2', s = 'D' }, { r = '2', s = 'D' } } },
+    hand_size = 3,
+    execute = function()
+        keep_blind_unbeaten()
+        Balatest.play_hand { 'KS' }
+        Balatest.wait()
+    end,
+    assert = function()
+        local extra = G.jokers.cards[1].ability.extra
+        Balatest.assert(not extra.asleep, "Stray Cat fell asleep to a Stone card")
+        Balatest.assert_eq(extra.Xmult, 1, "Stray Cat gained XMult from a Stone card")
+    end
+}
+--#endregion

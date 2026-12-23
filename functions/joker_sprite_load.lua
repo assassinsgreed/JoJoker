@@ -110,6 +110,7 @@ JokerSprites = {
         {name = "kira_kosaku_kawajiri", base = {pos = {x = 1, y = 5}}, part_atlas = "diamond_is_unbreakable" },
         {name = "echoes_act_1", base = {pos = {x = 2, y = 5}}, part_atlas = "diamond_is_unbreakable" },
         {name = "ratt", base = {pos = {x = 3, y = 5}}, part_atlas = "diamond_is_unbreakable" },
+        {name = "stray_cat", base = {pos = {x = 4, y = 5}}, part_atlas = "diamond_is_unbreakable" },
         -- Part 5: Golden Wind
         {name = "sex_pistols", base = {pos = {x = 0, y = 0}}, part_atlas = "golden_wind" },
         {name = "grateful_dead", base = {pos = {x = 1, y = 0}}, part_atlas = "golden_wind" },

@@ -197,6 +197,7 @@ jojoker.joker_order = {
     "star_platinum",
     "sticky_fingers",
     "stone_free",
+    "stray_cat",
     "superfly",
     "surface",
     "survivor",

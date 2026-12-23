@@ -153,7 +153,7 @@ local crazy_diamond = {
     cost = 5,
     jtype = "Stand",
     part = "diamond_is_unbreakable",
-    themes = { core = { jojoker.themes.DIAMONDS } },
+    themes = { core = { jojoker.themes.DIAMONDS }, support = { jojoker.themes.RED_CARDS } },
     similar = { jojoker.similar.SUIT_MULT },
     blueprint_compat = true,
     perishable_compat = true,
@@ -807,7 +807,71 @@ local ratt = {
     end
 }
 
+local stray_cat = {
+    name = "stray_cat",
+    rarity = 2,
+    cost = 6,
+    jtype = "Stand",
+    part = "diamond_is_unbreakable",
+    themes = { core = { jojoker.themes.RED_CARDS } },
+    blueprint_compat = true,
+    perishable_compat = true,
+    eternal_compat = true,
+    config = { extra = { Xmult_mod = 0.03, Xmult = 1, asleep = false } },
+    loc_vars = function(self, info_queue, center)
+        return {
+            vars = {
+                center.ability.extra.Xmult_mod,
+                center.ability.extra.Xmult,
+                localize(center.ability.extra.asleep and 'asleep' or 'awake')
+            }
+        }
+    end,
+    calculate = function(self, card, context)
+        -- Gains xmult per scored red card, but a scored black card stops it giving any until the next blind
+        if context.setting_blind and card.ability.extra.asleep and not context.blueprint then
+            jojoker.debug("Stray Cat: Waking up for the new blind")
+            card.ability.extra.asleep = false
+            return {
+                message = localize('sound_meow'),
+                colour = G.C.GOLD
+            }
+        end
+
+        if context.individual and not context.end_of_round and context.cardarea == G.play and not context.blueprint then
+            local scored_card = context.other_card
+            -- Red is checked first so Wild Cards never put it to sleep
+            if scored_card:is_suit("Hearts") or scored_card:is_suit("Diamonds") then
+                card.ability.extra.Xmult = card.ability.extra.Xmult + card.ability.extra.Xmult_mod
+                jojoker.debug("Stray Cat: Scored a red card. Xmult is now "..card.ability.extra.Xmult)
+                return {
+                    message = localize('k_upgrade_ex'),
+                    colour = G.C.MULT,
+                    message_card = card
+                }
+            elseif not card.ability.extra.asleep and (scored_card:is_suit("Spades") or scored_card:is_suit("Clubs")) then
+                jojoker.debug("Stray Cat: Scored a black card, falling asleep")
+                card.ability.extra.asleep = true
+                return {
+                    message = localize('sound_zzz'),
+                    colour = G.C.BLUE,
+                    message_card = card
+                }
+            end
+        end
+
+        if context.joker_main and not card.ability.extra.asleep and card.ability.extra.Xmult > 1 then
+            jojoker.debug("Stray Cat: Giving XMult of "..card.ability.extra.Xmult)
+            return {
+                message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.Xmult}},
+                colour = G.C.XMULT,
+                Xmult_mod = card.ability.extra.Xmult
+            }
+        end
+    end
+}
+
 return {
     name = "Diamond is Unbreakable Stand Jokers",
-    list = { red_hot_chili_pepper, the_hand, superfly, crazy_diamond, bad_company, cheap_trick, cinderella, atom_heart_father, surface, killer_queen, heavens_door, the_lock, harvest, echoes_act_3, aqua_necklace, highway_star, enigma, boy_ii_man, echoes_act_1, ratt },
+    list = { red_hot_chili_pepper, the_hand, superfly, crazy_diamond, bad_company, cheap_trick, cinderella, atom_heart_father, surface, killer_queen, heavens_door, the_lock, harvest, echoes_act_3, aqua_necklace, highway_star, enigma, boy_ii_man, echoes_act_1, ratt, stray_cat },
 }

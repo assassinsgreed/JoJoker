@@ -24,6 +24,7 @@ LABELS = Labels(
         'diamonds': ('Diamonds', 'Score Diamonds. Smeared and Wild cards turn more cards into Diamonds.'),
         'clubs': ('Clubs', 'Score Clubs. Smeared and Wild cards turn more cards into Clubs.'),
         'spades': ('Spades', 'Score Spades. Smeared and Wild cards turn more cards into Spades.'),
+        'red_cards': ('Red cards', 'Stray Cat gains XMult for every scored Heart and Diamond but sleeps if a black card scores; White Snake makes Wild Cards, which count as red.'),
         'suit_variety': ('Suit variety', 'Score many different suits; Wild cards count as all of them.'),
         'queens': ('Queens', 'Suzi Q gives scored Queens Gold Seals; Cinderella turns more cards into Queens.'),
         'all_queen_deck': ('All-Queen deck', 'Pareidolia makes every card a face card and Tequila Joseph makes every face card a Queen, so the whole deck counts as Queens.'),

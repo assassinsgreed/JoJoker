@@ -15,6 +15,7 @@ jojoker.themes = {
     DIAMONDS = "diamonds",
     CLUBS = "clubs",
     SPADES = "spades",
+    RED_CARDS = "red_cards",
     SUIT_VARIETY = "suit_variety",
     QUEENS = "queens",
     ALL_QUEEN_DECK = "all_queen_deck",
